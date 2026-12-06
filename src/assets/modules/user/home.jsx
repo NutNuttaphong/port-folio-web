@@ -88,18 +88,16 @@ const baseSlides = [
 const workExperiences = [
   {
     badge: gableImg,
-    role: "Data Opaeration",
+    role: "Data Operations",
     org: "G-Able",
-    period: "2026 - Currently",
-    duration: "3 mount",
+    period: "2026 - Present",
+    duration: "3 months",
     location: "Bangkok, Thailand",
-    skills: ["comunucation", "Read log error"],
+    skills: ["Communication", "Log Error Analysis", "Incident Escalation"],
     highlights: [
-      "Developed enterprise-grade web applications for government agencies and private-sector clients using Angular and TypeScript, supporting a large number of concurrent users.",
-      "Designed and built responsive, mobile-first pages with Tailwind CSS, combined with lazy loading to improve performance and load speed.",
-      "Integrated RESTful APIs, structured reusable modular UI components, and managed application state systematically.",
-      "Worked with Business Analysts (BA) and the Back-end team to turn complex business logic into easy-to-use screens and workflows.",
-      "Collaborated with UX/UI designers and QA in an Agile/Scrum process, delivering work on time every sprint.",
+      "Monitored daily data operations and batch jobs, analyzing system error logs to identify root causes and ensure data pipeline stability.",
+      "Coordinated with cross-functional teams (Developers, QA, and Support) to escalate, track, and resolve production incidents within SLA.",
+      "Documented recurring log errors and troubleshooting procedures to streamline operational handovers.",
     ],
   },
    {

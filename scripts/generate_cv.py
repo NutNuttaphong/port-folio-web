@@ -8,10 +8,18 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
 PUBLIC_DIR = os.path.join(PROJECT_DIR, "public")
 
-# 1. Load avatar from project assets
+# 1. Load avatar and company logos from project assets
 avatar_path = os.path.join(PROJECT_DIR, "src", "assets", "images", "profile-avatar.png")
 with open(avatar_path, "rb") as f:
     avatar_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+gable_logo_path = os.path.join(PROJECT_DIR, "src", "assets", "images", "logo", "gable.png")
+with open(gable_logo_path, "rb") as f:
+    gable_b64 = base64.b64encode(f.read()).decode("utf-8")
+
+be1_logo_path = os.path.join(PROJECT_DIR, "src", "assets", "images", "logo", "Be1-1.png")
+with open(be1_logo_path, "rb") as f:
+    be1_b64 = base64.b64encode(f.read()).decode("utf-8")
 
 # 2. Strict 1-Page A4 English HTML Template (Editorial 2-Column Sidebar Layout)
 # =========================================================================
@@ -177,7 +185,7 @@ html_content = f"""<!DOCTYPE html>
     flex: 1;
     height: 297mm;
     background: #ffffff;
-    padding: 28px 30px 24px 30px;
+    padding: 20px 26px 18px 26px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -185,45 +193,45 @@ html_content = f"""<!DOCTYPE html>
 
   /* Hero Intro */
   .hero {{
-    margin-bottom: 22px;
+    margin-bottom: 13px;
   }}
   .hero-greeting {{
-    font-size: 10.5px;
+    font-size: 9.8px;
     font-weight: 400;
     color: #525866;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }}
   .hero-name-row {{
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }}
   .hero-name {{
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     color: #111111;
     letter-spacing: -0.3px;
-    line-height: 1.15;
+    line-height: 1.12;
   }}
   .hero-name-th {{
     font-family: 'Prompt', sans-serif;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 400;
     color: #7b8390;
   }}
   .hero-role {{
-    font-size: 13.5px;
+    font-size: 12.5px;
     font-weight: 500;
     color: #3f4550;
-    margin-bottom: 13px;
+    margin-bottom: 8px;
   }}
   .hero-summary {{
-    font-size: 9.3px;
+    font-size: 8.8px;
     font-weight: 400;
     color: #4a505c;
-    line-height: 1.62;
+    line-height: 1.54;
   }}
   .hero-summary strong {{
     font-weight: 600;
@@ -232,7 +240,7 @@ html_content = f"""<!DOCTYPE html>
 
   /* Right Section Block */
   .main-section {{
-    margin-bottom: 20px;
+    margin-bottom: 12px;
   }}
   .main-section:last-child {{
     margin-bottom: 0;
@@ -242,11 +250,11 @@ html_content = f"""<!DOCTYPE html>
   .main-banner {{
     width: 100%;
     background: #eef7f6;
-    padding: 7.5px 14px 7.5px 46px;
-    margin-bottom: 14px;
-    font-size: 10.5px;
+    padding: 6px 14px 6px 46px;
+    margin-bottom: 9px;
+    font-size: 10px;
     font-weight: 700;
-    letter-spacing: 2.6px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
     color: #111827;
   }}
@@ -256,7 +264,7 @@ html_content = f"""<!DOCTYPE html>
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 9px;
   }}
   .entry:last-child {{
     margin-bottom: 0;
@@ -273,12 +281,16 @@ html_content = f"""<!DOCTYPE html>
     margin-top: 1px;
   }}
   .badge-company {{
-    background: #edf7f6;
+    background: #ffffff;
     border: 1px solid #cceae7;
-    color: #1f8a80;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: -0.3px;
+    padding: 4px;
+    overflow: hidden;
+  }}
+  .badge-company img {{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
   }}
   .badge-edu {{
     background: #eff4fb;
@@ -289,16 +301,18 @@ html_content = f"""<!DOCTYPE html>
     letter-spacing: 0.2px;
   }}
   .badge-proj {{
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
+    width: 30px;
+    height: 30px;
+    margin-left: 2px;
+    margin-right: 2px;
+    border-radius: 7px;
     background: #f5f9f9;
     border: 1px solid #dfeeec;
     color: #2aa79b;
   }}
   .badge-proj svg {{
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
   }}
 
   .entry-body {{
@@ -306,39 +320,39 @@ html_content = f"""<!DOCTYPE html>
     min-width: 0;
   }}
   .entry-title {{
-    font-size: 12.2px;
+    font-size: 11.4px;
     font-weight: 700;
     color: #111111;
-    line-height: 1.28;
-    margin-bottom: 3px;
+    line-height: 1.24;
+    margin-bottom: 2px;
   }}
   .entry-meta {{
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 4px 11px;
-    margin-bottom: 2.5px;
+    gap: 4px 10px;
+    margin-bottom: 2px;
   }}
   .entry-org {{
-    font-size: 10.2px;
+    font-size: 9.8px;
     font-weight: 500;
     color: #2d3138;
   }}
   .entry-date {{
-    font-size: 9px;
+    font-size: 8.6px;
     font-weight: 500;
     color: #6b7280;
   }}
   .entry-duration {{
-    font-size: 8.8px;
+    font-size: 8.4px;
     font-weight: 400;
     color: #94a3b8;
   }}
   .entry-loc {{
-    font-size: 8.8px;
+    font-size: 8.4px;
     font-weight: 400;
     color: #7b8390;
-    margin-bottom: 7px;
+    margin-bottom: 4.5px;
   }}
 
   /* Bullet List */
@@ -348,11 +362,11 @@ html_content = f"""<!DOCTYPE html>
   }}
   .bullet-list li {{
     position: relative;
-    padding-left: 11px;
-    font-size: 9px;
-    line-height: 1.5;
+    padding-left: 10px;
+    font-size: 8.45px;
+    line-height: 1.43;
     color: #3f4550;
-    margin-bottom: 3.5px;
+    margin-bottom: 2.2px;
   }}
   .bullet-list li:last-child {{
     margin-bottom: 0;
@@ -371,7 +385,7 @@ html_content = f"""<!DOCTYPE html>
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 11px;
+    margin-bottom: 7.5px;
   }}
   .proj-entry:last-child {{
     margin-bottom: 0;
@@ -380,30 +394,30 @@ html_content = f"""<!DOCTYPE html>
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 2.5px;
+    gap: 6px;
+    margin-bottom: 1.5px;
   }}
   .proj-name {{
-    font-size: 10.8px;
+    font-size: 10.2px;
     font-weight: 700;
     color: #111111;
   }}
   .proj-tag {{
-    font-size: 7.6px;
+    font-size: 7.4px;
     font-weight: 600;
     color: #1f8a80;
     background: #eef7f6;
-    padding: 1.5px 6px;
+    padding: 1px 5.5px;
     border-radius: 3px;
   }}
   .proj-tech {{
-    font-size: 8.3px;
+    font-size: 8px;
     font-weight: 500;
     color: #7b8390;
   }}
   .proj-desc {{
-    font-size: 8.9px;
-    line-height: 1.46;
+    font-size: 8.35px;
+    line-height: 1.4;
     color: #4a505c;
   }}
 </style>
@@ -428,7 +442,7 @@ html_content = f"""<!DOCTYPE html>
       </div>
       <div class="contact-row">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span>061-267-9518</span>
+        <span>+66 61-267-9518</span>
       </div>
       <div class="contact-row">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -458,15 +472,15 @@ html_content = f"""<!DOCTYPE html>
         </div>
         <div class="skill-group">
           <div class="skill-cat">Data &amp; APIs</div>
-          <div class="skill-items">RESTful APIs Integration, State Management, Data Binding</div>
+          <div class="skill-items">RESTful APIs, State Management, JWT Auth, Socket.IO</div>
         </div>
         <div class="skill-group">
           <div class="skill-cat">Backend &amp; DB</div>
-          <div class="skill-items">NestJS, Node.js, Express, MongoDB, SQL</div>
+          <div class="skill-items">NestJS, Node.js, Express.js, MongoDB, Mongoose, SQL</div>
         </div>
         <div class="skill-group">
-          <div class="skill-cat">Tools &amp; Workflow</div>
-          <div class="skill-items">Git, GitHub, GitLab, Bitbucket, Postman, VS Code</div>
+          <div class="skill-cat">Tools &amp; Operations</div>
+          <div class="skill-items">Git, GitHub Actions, GitLab, Bitbucket, Postman, Vercel, Railway, Log Analysis</div>
         </div>
       </div>
     </section>
@@ -516,7 +530,29 @@ html_content = f"""<!DOCTYPE html>
     <section class="main-section">
       <h2 class="main-banner">Experience</h2>
       <div class="entry">
-        <div class="entry-badge badge-company">B1</div>
+        <div class="entry-badge badge-company">
+          <img src="data:image/png;base64,{gable_b64}" alt="G-Able">
+        </div>
+        <div class="entry-body">
+          <h3 class="entry-title">Data Operations</h3>
+          <div class="entry-meta">
+            <span class="entry-org">G-Able</span>
+            <span class="entry-date">2026 - Present</span>
+            <span class="entry-duration">3 months</span>
+          </div>
+          <p class="entry-loc">Bangkok, Thailand</p>
+          <ul class="bullet-list">
+            <li>Monitored daily data operations and batch jobs, analyzing system error logs to identify root causes and ensure data pipeline stability.</li>
+            <li>Coordinated with cross-functional teams (Developers, QA, and Support) to escalate, track, and resolve production incidents within SLA.</li>
+            <li>Documented recurring log errors and troubleshooting procedures to streamline operational handovers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div class="entry-badge badge-company">
+          <img src="data:image/png;base64,{be1_b64}" alt="Be1 Digital">
+        </div>
         <div class="entry-body">
           <h3 class="entry-title">Front-End Developer</h3>
           <div class="entry-meta">
@@ -610,8 +646,8 @@ html_content = f"""<!DOCTYPE html>
         <div class="entry-body">
           <div class="proj-head">
             <span class="proj-name">Trade System</span>
-            <span class="proj-tag">Web App</span>
-            <span class="proj-tech">React • Chart.js • Trading API</span>
+            <span class="proj-tag">FinTech</span>
+            <span class="proj-tech">React • Chart.js • Trading API • WebSocket</span>
           </div>
           <p class="proj-desc">Stock trading dashboard featuring dynamic financial charts, portfolio analytics, and real-time market data streaming.</p>
         </div>
@@ -624,8 +660,8 @@ html_content = f"""<!DOCTYPE html>
         <div class="entry-body">
           <div class="proj-head">
             <span class="proj-name">AutoTransSub</span>
-            <span class="proj-tag">AI Tool</span>
-            <span class="proj-tech">Python • Whisper AI • FastAPI</span>
+            <span class="proj-tag">AI &amp; Media</span>
+            <span class="proj-tech">Python • Whisper AI • FastAPI • Local LLM</span>
           </div>
           <p class="proj-desc">Automated subtitle generation tool powered by local OpenAI Whisper AI models, ensuring fast and private offline speech transcription.</p>
         </div>

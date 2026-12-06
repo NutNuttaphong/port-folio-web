@@ -3,6 +3,25 @@
 export default function ExperienceSection() {
   const experiences = [
     {
+      period: "2026 - Present",
+      duration: "3 months",
+      role: "Data Operations",
+      company: "G-Able • Bangkok, Thailand",
+      skills: ["Communication", "Log Error Analysis", "Incident Escalation"],
+      highlights: [
+        {
+          text: "Monitored daily data operations and batch jobs, analyzing system error logs to identify root causes and ensure data pipeline stability.",
+        },
+        {
+          text: "Coordinated with cross-functional teams (Developers, QA, and Support) to escalate, track, and resolve production incidents within SLA.",
+        },
+        {
+          text: "Documented recurring log errors and troubleshooting procedures to streamline operational handovers.",
+        },
+      ],
+      type: "work",
+    },
+    {
       period: "2023 - 2026",
       duration: "3 years",
       role: "Front-End Developer",
