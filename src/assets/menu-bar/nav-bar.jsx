@@ -1,8 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Lock, FileText } from 'lucide-react';
-import DayNightToggle from './day-night-toggle';
+import { FileText } from 'lucide-react';
 
-function NavBar({ isDark, setIsDark }) {
+function NavBar({ isDark }) {
   const navigate = useNavigate();
 
   const scrollToSection = (id) => {

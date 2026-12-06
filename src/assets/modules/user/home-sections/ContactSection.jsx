@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MessageSquare, FileText } from "lucide-react";
-import githubIcon from "../../../images/icon/github.svg";
+import { MessageSquare, FileText } from "lucide-react";
 
 export default function ContactSection() {
   const handleOpenChat = () => {

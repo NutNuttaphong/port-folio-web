@@ -35,7 +35,7 @@ export default function AboutPage() {
       {/* ======================================================== */}
       {/* 1. HERO SECTION (IN-DEPTH BIOGRAPHICAL INTRO)            */}
       {/* ======================================================== */}
-      <header className="relative z-10 w-full max-w-6xl mx-auto px-6 pt-12 sm:pt-16 pb-8">
+      <header className="relative z-10 w-full  mx-auto px-12 pt-12 sm:pt-16 pb-8">
         {/* Top Header Badge */}
         <div className="text-start mb-8">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-teal-300 dark:border-teal-500/30 bg-teal-50 dark:bg-slate-900/90 px-4 py-1.5 text-xs font-semibold text-teal-900 dark:text-teal-300 backdrop-blur-md shadow-sm mb-4">

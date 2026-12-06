@@ -44,7 +44,7 @@ export default function CommunitySection() {
   return (
     <section
       id="community"
-      className="relative z-10 w-full max-w-6xl mx-auto px-6 py-20"
+      className="relative z-10 w-full mx-auto px-12 py-20"
     >
       {/* Header */}
       <div className="text-center mb-12">

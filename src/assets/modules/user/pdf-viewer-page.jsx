@@ -6,9 +6,7 @@ import {
   ExternalLink,
   ZoomIn,
   ZoomOut,
-  Maximize2,
   X,
-  Eye,
 } from "lucide-react";
 
 export default function PdfViewerPage() {

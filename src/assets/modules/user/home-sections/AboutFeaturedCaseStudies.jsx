@@ -67,7 +67,7 @@ export default function AboutFeaturedCaseStudies() {
   return (
     <section
       id="featured-projects"
-      className="relative z-10 w-full max-w-6xl mx-auto px-6 py-16"
+      className="relative z-10 w-full mx-auto px-12 py-16"
     >
       {/* Section Header */}
       <div className="text-center mb-14">

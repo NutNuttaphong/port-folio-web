@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Award, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 import slideImage1 from '../../../images/image/ai1.png';
 import slideImage2 from '../../../images/image/ai2.png';

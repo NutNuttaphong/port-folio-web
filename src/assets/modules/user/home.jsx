@@ -252,7 +252,7 @@ export default function Home() {
       {/* ================================================================= */}
       {/* 1. TOP EDITORIAL 2-COLUMN PROFILE (MATCHING REFERENCE IMAGE)      */}
       {/* ================================================================= */}
-      <div className="relative z-10 w-full mx-auto px-12 pt-6 sm:pt-8 pb-4">
+      <div id="overview" className="relative z-10 w-full mx-auto px-12 pt-6 sm:pt-8 pb-4 scroll-mt-24">
         <div
           className={`grid grid-cols-1 lg:grid-cols-[320px_1fr] xl:grid-cols-[350px_1fr] overflow-hidden rounded-2xl border transition-colors duration-500 ${
             isDark
@@ -282,7 +282,7 @@ export default function Home() {
             </div>
 
             <div>
-              <header id="overview" className="scroll-mt-24 lg:hidden px-7 py-6 space-y-3.5 ">
+              <header className="lg:hidden px-7 py-6 space-y-3.5">
                           <p className="text-sm font-normal text-slate-500 dark:text-slate-400 mb-1">
                             Hi, I am
                           </p>
@@ -470,9 +470,9 @@ export default function Home() {
           </aside>
 
           {/* RIGHT MAIN COLUMN: Hero Intro + Experience + Education */}
-          <main className="flex flex-col px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-10 text-left hidden lg:block">
+          <main className="flex flex-col px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-10 text-left">
             {/* HERO INTRO */}
-            <header id="overview" className="mb-9 scroll-mt-24 ">
+            <header className="hidden lg:block mb-9">
               <p className="text-sm font-normal text-slate-500 dark:text-slate-400 mb-1">
                 Hi, I am
               </p>
@@ -750,7 +750,7 @@ export default function Home() {
                 <div className="py-3 px-5 border-t border-slate-200/50 dark:border-white/5 flex items-center justify-between shrink-0 mt-auto">
                   <span className="text-xs font-bold text-teal-600 dark:text-teal-400 flex items-center gap-1 group-hover:underline">
                     <span>
-                      {item.urlProject ? "Live Demo ↗" : "1 Auto Builder's"}
+                      {item.urlProject ? "Live Demo ↗" : "View Details"}
                     </span>
                   </span>
                   {item.githubFrontend && (
