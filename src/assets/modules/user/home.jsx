@@ -274,7 +274,7 @@ export default function Home() {
             <div className="relative w-full aspect-square max-h-[360px] lg:max-h-none overflow-hidden bg-slate-900 shrink-0">
               <img
                 src={adminAvatar}
-                alt="Nuttaphong Samiphak"
+                alt="Nuttaphong Samiphak "
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = avatarImg;
