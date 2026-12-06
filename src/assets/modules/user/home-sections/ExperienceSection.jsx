@@ -4,7 +4,7 @@ export default function ExperienceSection() {
   const experiences = [
     {
       period: "2026 - Present",
-      duration: "3 months",
+      duration: "6 months",
       role: "Data Operations",
       company: "G-Able • Bangkok, Thailand",
       skills: ["Communication", "Log Error Analysis", "Incident Escalation"],

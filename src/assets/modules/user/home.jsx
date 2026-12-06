@@ -91,7 +91,7 @@ const workExperiences = [
     role: "Data Operations",
     org: "G-Able",
     period: "2026 - Present",
-    duration: "3 months",
+    duration: "6 months",
     location: "Bangkok, Thailand",
     skills: ["Communication", "Log Error Analysis", "Incident Escalation"],
     highlights: [

@@ -538,7 +538,7 @@ html_content = f"""<!DOCTYPE html>
           <div class="entry-meta">
             <span class="entry-org">G-Able</span>
             <span class="entry-date">2026 - Present</span>
-            <span class="entry-duration">3 months</span>
+            <span class="entry-duration">6 months</span>
           </div>
           <p class="entry-loc">Bangkok, Thailand</p>
           <ul class="bullet-list">
