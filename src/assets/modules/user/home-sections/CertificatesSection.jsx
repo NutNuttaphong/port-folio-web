@@ -58,7 +58,7 @@ export default function CertificatesSection() {
   ];
 
   return (
-    <section id="credentials" className="relative z-10 w-full max-w-5xl mx-auto px-6 py-12">
+    <section id="credentials" className="relative z-10 w-full px-12 mx-auto py-10">
       {/* Top Tag & Header */}
       <div className="text-left mb-6">
         <span className="text-[11px] font-mono font-bold tracking-wider text-teal-400 uppercase block mb-1.5">
@@ -69,8 +69,8 @@ export default function CertificatesSection() {
         </h2>
       </div>
 
-      {/* 3-Column Grid of Horizontal Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {/* Responsive 4-Column Grid of Horizontal Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {certificates.map((cert) => (
           <div
             key={cert.id}

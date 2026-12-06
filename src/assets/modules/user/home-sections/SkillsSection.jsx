@@ -23,9 +23,9 @@ export default function SkillsSection() {
         { name: "React", icon: reactIcon, highlight: true  },
         { name: "TypeScript", icon: tsIcon, highlight: true  },
         { name: "Tailwind CSS", icon: tailwindIcon, highlight: true  },
-        { name: "JavaScript (ES6+)" },
-        { name: "HTML5 & CSS3" },
-        { name: "Responsive Design" },
+        { name: "JavaScript (ES6+)", highlight: true },
+        { name: "HTML5 & CSS3", highlight: true },
+        { name: "Responsive Design", highlight: true },
       ],
     },
     {
@@ -37,11 +37,11 @@ export default function SkillsSection() {
       skills: [
         { name: "NestJS", highlight: true },
         { name: "RESTful APIs", highlight: true },
-        { name: "NodeJS" },
-        { name: "Express.js" },
-        { name: "JWT Auth & Guards" },
-        { name: "CORS Hardening" },
-        { name: "Socket.IO" },
+        { name: "NodeJS", highlight: true },
+        { name: "Express.js", highlight: true },
+        { name: "JWT Auth & Guards", highlight: true },
+        { name: "CORS Hardening", highlight: true },
+        { name: "Socket.IO", highlight: true },
       ],
     },
     {
@@ -52,10 +52,10 @@ export default function SkillsSection() {
         "MongoDB schemas and indexes for the portfolio API, and SQL for the FMS system.",
       skills: [
         { name: "MongoDB", highlight: true },
-        { name: "SQL" },
-        { name: "Mongoose ORM" },
-        { name: "NoSQL Schema Design" },
-        { name: "Database Indexing" },
+        { name: "SQL", highlight: true },
+        { name: "Mongoose ORM", highlight: true },
+        { name: "NoSQL Schema Design", highlight: true },
+        { name: "Database Indexing", highlight: true },
       ],
     },
     {
@@ -67,11 +67,11 @@ export default function SkillsSection() {
       skills: [
         { name: "GitHub & Actions", icon: githubIcon, highlight: true },
         { name: "Vercel & Railway", highlight: true },
-        { name: "GitLab", icon: gitlabIcon },
-        { name: "Bitbucket", icon: bitbucketIcon },
-        { name: "Postman", icon: postmanIcon },
-        { name: "VS Code", icon: vscodeIcon },
-        { name: "SourceTree", icon: sourcetreetIcon },
+        { name: "GitLab", icon: gitlabIcon, highlight: true },
+        { name: "Bitbucket", icon: bitbucketIcon, highlight: true},
+        { name: "Postman", icon: postmanIcon, highlight: true },
+        { name: "VS Code", icon: vscodeIcon, highlight: true },
+        { name: "SourceTree", icon: sourcetreetIcon, highlight: true },
       ],
     },
   ];
@@ -79,7 +79,7 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative z-10 w-full max-w-5xl mx-auto px-6 py-12"
+      className="relative z-10 w-full px-12 mx-auto py-10"
     >
       {/* Left-Aligned Heading */}
       <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-8 text-left">

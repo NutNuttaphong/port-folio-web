@@ -34,6 +34,9 @@ function NavBar({ isDark, setIsDark }) {
         Nuttaphong Samiphak
       </div>
 
+
+      {/* Action Buttons: Download CV, Login, DayNightToggle */}
+      <div className="flex items-center gap-2.5 sm:gap-3">
       {/* เมนูนำทาง: overview, projects, contact */}
       <div className="hidden items-center gap-7 text-xs sm:text-sm font-medium tracking-wide md:flex">
         <button
@@ -64,9 +67,6 @@ function NavBar({ isDark, setIsDark }) {
           contact
         </button>
       </div>
-
-      {/* Action Buttons: Download CV, Login, DayNightToggle */}
-      <div className="flex items-center gap-2.5 sm:gap-3">
         <NavLink
           to="/cv-preview"
           className="inline-flex items-center gap-1.5 rounded-lg bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold px-3 sm:px-4 py-2 text-xs sm:text-sm transition shadow-sm shadow-teal-500/20 active:scale-95 cursor-pointer"
@@ -75,7 +75,7 @@ function NavBar({ isDark, setIsDark }) {
           <span>Download CV (PDF)</span>
         </NavLink>
 
-        <button
+        {/* <button
           onClick={() => navigate('/login')}
           title="Admin Login"
           className={`flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-semibold backdrop-blur-md transition active:scale-95 cursor-pointer ${
@@ -86,10 +86,10 @@ function NavBar({ isDark, setIsDark }) {
         >
           <Lock size={14} className="text-teal-500" />
           <span className="hidden sm:inline">Login</span>
-        </button>
+        </button> */}
 
         {/* ปุ่มสลับโหมด Dark / Light ยังอยู่ครบถ้วน */}
-        <DayNightToggle isDark={isDark} setIsDark={setIsDark} />
+        {/* <DayNightToggle isDark={isDark} setIsDark={setIsDark} /> */}
       </div>
     </nav>
   );

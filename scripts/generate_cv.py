@@ -3,7 +3,6 @@ import os
 import subprocess
 import re
 import shutil
-from PIL import Image, ImageChops
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(SCRIPT_DIR)
@@ -14,7 +13,7 @@ avatar_path = os.path.join(PROJECT_DIR, "src", "assets", "images", "profile-avat
 with open(avatar_path, "rb") as f:
     avatar_b64 = base64.b64encode(f.read()).decode("utf-8")
 
-# 2. Strict 1-Page A4 English HTML Template
+# 2. Strict 1-Page A4 English HTML Template (Editorial 2-Column Sidebar Layout)
 # =========================================================================
 # >> คุณสามารถแก้ไข Wording / ข้อความใน CV ได้โดยตรงที่ส่วน HTML ด้านล่างนี้ <<
 # =========================================================================
@@ -25,7 +24,7 @@ html_content = f"""<!DOCTYPE html>
 <title>Nuttaphong Samiphak - Front-End Developer Resume</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Prompt:wght@400;500&display=swap" rel="stylesheet">
 <style>
   @page {{
     size: A4 portrait;
@@ -42,311 +41,490 @@ html_content = f"""<!DOCTYPE html>
     margin: 0;
     padding: 0;
     background: #ffffff;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #1e293b;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #2d3138;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
     overflow: hidden;
   }}
+
+  /* Full-bleed A4 2-Column Layout */
   .cv-page {{
     width: 210mm;
     height: 297mm;
     max-height: 297mm;
-    padding: 10mm 14mm;
-    box-sizing: border-box;
-    overflow: hidden;
+    display: flex;
+    flex-direction: row;
     background: #ffffff;
+    overflow: hidden;
+  }}
+
+  /* ========================= */
+  /* LEFT SIDEBAR              */
+  /* ========================= */
+  .sidebar {{
+    width: 67mm;
+    height: 297mm;
+    flex-shrink: 0;
+    background: #f7f8f9;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
   }}
-  /* Header */
-  .cv-header {{
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #0d9488;
-    margin-bottom: 13px;
-    flex-shrink: 0;
-  }}
-  .avatar-wrap {{
-    position: relative;
-    width: 84px;
-    height: 84px;
-    border-radius: 50%;
+
+  .photo-box {{
+    width: 67mm;
+    height: 70mm;
     overflow: hidden;
-    border: 2.5px solid #0d9488;
-    box-shadow: 0 3px 10px rgba(13, 148, 136, 0.2);
     flex-shrink: 0;
+    background: #1e293b;
   }}
-  .avatar-wrap img {{
+  .photo-box img {{
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 15%;
+    display: block;
   }}
-  .header-info {{
-    flex: 1;
+
+  /* Contact List */
+  .contact-block {{
+    padding: 20px 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
   }}
-  .header-name {{
-    font-size: 23px;
-    font-weight: 800;
-    color: #0f172a;
-    line-height: 1.15;
-    letter-spacing: -0.4px;
-  }}
-  .name-th {{
-    font-size: 16px;
+  .contact-row {{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 9px;
     font-weight: 500;
-    color: #64748b;
-    font-family: 'Prompt', sans-serif;
-    margin-left: 4px;
+    color: #525866;
+    line-height: 1.4;
+    word-break: break-word;
   }}
-  .header-title {{
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #0d9488;
-    margin-top: 2px;
-    letter-spacing: 0.3px;
-    text-transform: uppercase;
-  }}
-  .contact-bar {{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 14px;
-    margin-top: 6px;
-    font-size: 10.5px;
-    color: #475569;
-  }}
-  .contact-item {{
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }}
-  .contact-item svg {{
-    width: 12px;
-    height: 12px;
-    color: #0d9488;
+  .contact-row svg {{
+    width: 13.5px;
+    height: 13.5px;
+    color: #2aa79b;
     flex-shrink: 0;
+    margin-top: 0.5px;
   }}
 
-  /* Layout Columns */
-  .cv-body {{
-    display: grid;
-    grid-template-columns: 1fr 220px;
-    gap: 22px;
-    flex: 1;
+  /* Sidebar Section Banner */
+  .side-section {{
+    margin-bottom: 14px;
+  }}
+  .side-banner {{
+    width: 100%;
+    background: #eef7f6;
+    padding: 7.5px 20px;
+    margin-bottom: 13px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #111827;
+  }}
+  .side-content {{
+    padding: 0 18px 8px 20px;
   }}
 
-  /* Section Styling */
-  .section {{
+  /* Technical Skills (Sidebar) */
+  .skill-group {{
     margin-bottom: 11px;
   }}
-  .section-title {{
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #0f172a;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    padding-bottom: 3px;
-    border-bottom: 1.5px solid #e2e8f0;
-    margin-bottom: 7px;
-    position: relative;
+  .skill-group:last-child {{
+    margin-bottom: 2px;
   }}
-  .section-title::after {{
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -1.5px;
-    width: 24px;
-    height: 2px;
-    background: #0d9488;
-  }}
-
-  /* Typography */
-  p, li {{
-    font-size: 10px;
-    line-height: 1.45;
-    color: #334155;
-  }}
-  .summary-text {{
-    font-size: 10px;
-    line-height: 1.48;
-    color: #334155;
-  }}
-
-  /* Experience / Education */
-  .exp-item {{
-    margin-bottom: 9px;
-  }}
-  .exp-head {{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 1px;
-  }}
-  .exp-role {{
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #0f172a;
-  }}
-  .exp-period {{
+  .skill-cat {{
     font-size: 9.5px;
-    font-weight: 600;
-    color: #64748b;
+    font-weight: 700;
+    color: #22262e;
+    margin-bottom: 2.5px;
   }}
-  .exp-company {{
-    font-size: 10px;
+  .skill-items {{
+    font-size: 8.7px;
+    font-weight: 400;
+    color: #5c6370;
+    line-height: 1.48;
+  }}
+
+  /* Certifications (Sidebar) */
+  .cert-item {{
+    margin-bottom: 11px;
+  }}
+  .cert-item:last-child {{
+    margin-bottom: 0;
+  }}
+  .cert-title {{
+    font-size: 8.9px;
     font-weight: 600;
-    color: #0d9488;
+    color: #22262e;
+    line-height: 1.42;
+    margin-bottom: 2px;
+  }}
+  .cert-sub {{
+    font-size: 8.2px;
+    font-weight: 500;
+    color: #2aa79b;
+  }}
+
+  /* ========================= */
+  /* RIGHT MAIN COLUMN         */
+  /* ========================= */
+  .main {{
+    flex: 1;
+    height: 297mm;
+    background: #ffffff;
+    padding: 28px 30px 24px 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }}
+
+  /* Hero Intro */
+  .hero {{
+    margin-bottom: 22px;
+  }}
+  .hero-greeting {{
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #525866;
+    margin-bottom: 3px;
+  }}
+  .hero-name-row {{
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
     margin-bottom: 4px;
   }}
+  .hero-name {{
+    font-size: 26px;
+    font-weight: 700;
+    color: #111111;
+    letter-spacing: -0.3px;
+    line-height: 1.15;
+  }}
+  .hero-name-th {{
+    font-family: 'Prompt', sans-serif;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #7b8390;
+  }}
+  .hero-role {{
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #3f4550;
+    margin-bottom: 13px;
+  }}
+  .hero-summary {{
+    font-size: 9.3px;
+    font-weight: 400;
+    color: #4a505c;
+    line-height: 1.62;
+  }}
+  .hero-summary strong {{
+    font-weight: 600;
+    color: #1e293b;
+  }}
+
+  /* Right Section Block */
+  .main-section {{
+    margin-bottom: 20px;
+  }}
+  .main-section:last-child {{
+    margin-bottom: 0;
+  }}
+
+  /* Pale-Mint Full-Width Banner with Aligned Label */
+  .main-banner {{
+    width: 100%;
+    background: #eef7f6;
+    padding: 7.5px 14px 7.5px 46px;
+    margin-bottom: 14px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: #111827;
+  }}
+
+  /* Entry Row with Left Badge + Right Aligned Content */
+  .entry {{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }}
+  .entry:last-child {{
+    margin-bottom: 0;
+  }}
+
+  .entry-badge {{
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }}
+  .badge-company {{
+    background: #edf7f6;
+    border: 1px solid #cceae7;
+    color: #1f8a80;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+  }}
+  .badge-edu {{
+    background: #eff4fb;
+    border: 1px solid #d5e2f5;
+    color: #2c5282;
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+  }}
+  .badge-proj {{
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: #f5f9f9;
+    border: 1px solid #dfeeec;
+    color: #2aa79b;
+  }}
+  .badge-proj svg {{
+    width: 15px;
+    height: 15px;
+  }}
+
+  .entry-body {{
+    flex: 1;
+    min-width: 0;
+  }}
+  .entry-title {{
+    font-size: 12.2px;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.28;
+    margin-bottom: 3px;
+  }}
+  .entry-meta {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 11px;
+    margin-bottom: 2.5px;
+  }}
+  .entry-org {{
+    font-size: 10.2px;
+    font-weight: 500;
+    color: #2d3138;
+  }}
+  .entry-date {{
+    font-size: 9px;
+    font-weight: 500;
+    color: #6b7280;
+  }}
+  .entry-duration {{
+    font-size: 8.8px;
+    font-weight: 400;
+    color: #94a3b8;
+  }}
+  .entry-loc {{
+    font-size: 8.8px;
+    font-weight: 400;
+    color: #7b8390;
+    margin-bottom: 7px;
+  }}
+
+  /* Bullet List */
   .bullet-list {{
     list-style: none;
     padding-left: 0;
   }}
   .bullet-list li {{
     position: relative;
-    padding-left: 12px;
-    margin-bottom: 2.5px;
+    padding-left: 11px;
+    font-size: 9px;
+    line-height: 1.5;
+    color: #3f4550;
+    margin-bottom: 3.5px;
+  }}
+  .bullet-list li:last-child {{
+    margin-bottom: 0;
   }}
   .bullet-list li::before {{
     content: '•';
-    color: #0d9488;
-    font-weight: bold;
+    color: #2aa79b;
+    font-weight: 700;
     position: absolute;
-    left: 1px;
-    top: -1px;
+    left: 0;
+    top: -0.5px;
   }}
 
   /* Projects */
-  .proj-item {{
-    margin-bottom: 7px;
+  .proj-entry {{
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 11px;
+  }}
+  .proj-entry:last-child {{
+    margin-bottom: 0;
   }}
   .proj-head {{
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 1px;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 2.5px;
   }}
   .proj-name {{
-    font-size: 11px;
+    font-size: 10.8px;
     font-weight: 700;
-    color: #0f172a;
+    color: #111111;
   }}
-  .proj-badge {{
-    font-size: 8.5px;
-    color: #0d9488;
-    background: #f0fdfa;
-    border: 1px solid #ccfbf1;
-    padding: 0.5px 5px;
-    border-radius: 3px;
+  .proj-tag {{
+    font-size: 7.6px;
     font-weight: 600;
+    color: #1f8a80;
+    background: #eef7f6;
+    padding: 1.5px 6px;
+    border-radius: 3px;
   }}
   .proj-tech {{
-    font-size: 9px;
-    color: #0d9488;
-    font-weight: 600;
-    margin-bottom: 1.5px;
+    font-size: 8.3px;
+    font-weight: 500;
+    color: #7b8390;
   }}
   .proj-desc {{
-    font-size: 9.5px;
-    color: #475569;
-    line-height: 1.35;
-  }}
-
-  /* Sidebar Right */
-  .skill-group {{
-    margin-bottom: 8.5px;
-  }}
-  .skill-category {{
-    font-size: 9.5px;
-    font-weight: 700;
-    color: #0f172a;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-    letter-spacing: 0.2px;
-  }}
-  .skill-list {{
-    font-size: 9px;
-    color: #475569;
-    line-height: 1.38;
-  }}
-  .cert-item {{
-    margin-bottom: 6px;
-  }}
-  .cert-title {{
-    font-size: 9px;
-    font-weight: 600;
-    color: #0f172a;
-    line-height: 1.3;
-  }}
-  .cert-sub {{
-    font-size: 8.5px;
-    color: #0d9488;
+    font-size: 8.9px;
+    line-height: 1.46;
+    color: #4a505c;
   }}
 </style>
 </head>
 <body>
 
 <div class="cv-page">
-  <!-- Header with Avatar, Name, Title & Contact -->
-  <header class="cv-header">
-    <div class="avatar-wrap">
+  <!-- ========================================== -->
+  <!-- LEFT SIDEBAR: Photo, Contact, Skills, Cert -->
+  <!-- ========================================== -->
+  <aside class="sidebar">
+    <!-- Full-Bleed Portrait -->
+    <div class="photo-box">
       <img src="data:image/png;base64,{avatar_b64}" alt="Nuttaphong Samiphak">
     </div>
-    <div class="header-info">
-      <!-- 1. ชื่อนามสกุล และตำแหน่ง -->
-      <h1 class="header-name">Nuttaphong Samiphak <span class="name-th">(นัฐพงษ์ สามิภักดิ์)</span></h1>
-      <p class="header-title">Front-End Developer</p>
-      
-      <!-- 2. ข้อมูลการติดต่อ -->
-      <div class="contact-bar">
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          nuttphong.sp@gmail.com
-        </span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          061-267-9518
-        </span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          Bangkok, Thailand
-        </span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
-          github.com/NutNuttaphong
-        </span>
-        <span class="contact-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-          port-folio-web-phi.vercel.app
-        </span>
+
+    <!-- Contact Info -->
+    <div class="contact-block">
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Bangkok, Thailand</span>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>061-267-9518</span>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span>nuttphong.sp@gmail.com</span>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+        <span>github.com/NutNuttaphong</span>
+      </div>
+      <div class="contact-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span>port-folio-web-phi.vercel.app</span>
       </div>
     </div>
-  </header>
 
-  <!-- Body 2 Columns -->
-  <div class="cv-body">
-    <!-- Left Column: Summary, Experience, Education, Projects -->
-    <div class="main-col">
-      <!-- 3. Professional Summary -->
-      <section class="section">
-        <h2 class="section-title">Professional Summary</h2>
-        <p class="summary-text">
-          Results-oriented Front-End Developer with 3+ years of experience engineering responsive, high-performance web applications using <strong>Angular</strong> and <strong>TypeScript</strong> for public sector agencies and enterprise clients. Proven expertise in RESTful API integration, scalable component architecture, and systematic state management. Collaborative professional adept in Agile/Scrum environments working closely with UI/UX designers, QA, and backend engineers.
-        </p>
-      </section>
+    <!-- Technical Skills -->
+    <section class="side-section">
+      <h2 class="side-banner">Skills</h2>
+      <div class="side-content">
+        <div class="skill-group">
+          <div class="skill-cat">Front-End</div>
+          <div class="skill-items">Angular, React, TypeScript, JavaScript (ES6+), HTML5, CSS3</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">UI &amp; Styling</div>
+          <div class="skill-items">Tailwind CSS, Responsive Design, Mobile-First UI</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Data &amp; APIs</div>
+          <div class="skill-items">RESTful APIs Integration, State Management, Data Binding</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Backend &amp; DB</div>
+          <div class="skill-items">NestJS, Node.js, Express, MongoDB, SQL</div>
+        </div>
+        <div class="skill-group">
+          <div class="skill-cat">Tools &amp; Workflow</div>
+          <div class="skill-items">Git, GitHub, GitLab, Bitbucket, Postman, VS Code</div>
+        </div>
+      </div>
+    </section>
 
-      <!-- 4. Work Experience -->
-      <section class="section">
-        <h2 class="section-title">Work Experience</h2>
-        <div class="exp-item">
-          <div class="exp-head">
-            <span class="exp-role">Front-End Developer</span>
-            <span class="exp-period">2023 - 2026</span>
+    <!-- Certifications -->
+    <section class="side-section" style="margin-bottom: 0;">
+      <h2 class="side-banner">Certifications</h2>
+      <div class="side-content">
+        <div class="cert-item">
+          <div class="cert-title">ReactJS for Beginners: Modern Web Architecture</div>
+          <div class="cert-sub">Frontend Development</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-title">Basic to Intermediate AI: Practical AI Skills for Learning, Working and Earning</div>
+          <div class="cert-sub">AI Certification</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-title">Fundamental Principles of Artificial Intelligence</div>
+          <div class="cert-sub">AI Core Foundations</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-title">Data and Database Fundamentals for AI Systems</div>
+          <div class="cert-sub">Data &amp; Systems</div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ========================================== -->
+  <!-- RIGHT MAIN CONTENT                         -->
+  <!-- ========================================== -->
+  <main class="main">
+    <!-- Hero Greeting, Name, Title & Intro -->
+    <header class="hero">
+      <p class="hero-greeting">Hi, I am</p>
+      <div class="hero-name-row">
+        <h1 class="hero-name">Nuttaphong Samiphak</h1>
+        <span class="hero-name-th">(นัฐพงษ์ สามิภักดิ์)</span>
+      </div>
+      <p class="hero-role">Front-End Developer</p>
+      <p class="hero-summary">
+        Results-oriented Front-End Developer with 3+ years of experience engineering responsive, high-performance web applications using <strong>Angular</strong> and <strong>TypeScript</strong> for public sector agencies and enterprise clients. Proven expertise in RESTful API integration, scalable component architecture, and systematic state management. Collaborative professional adept in Agile/Scrum environments working closely with UI/UX designers, QA, and backend engineers.
+      </p>
+    </header>
+
+    <!-- EXPERIENCE -->
+    <section class="main-section">
+      <h2 class="main-banner">Experience</h2>
+      <div class="entry">
+        <div class="entry-badge badge-company">B1</div>
+        <div class="entry-body">
+          <h3 class="entry-title">Front-End Developer</h3>
+          <div class="entry-meta">
+            <span class="entry-org">Be1 Digital Company Limited</span>
+            <span class="entry-date">2023 - 2026</span>
+            <span class="entry-duration">3 years</span>
           </div>
-          <p class="exp-company">Be1 Digital Company Limited • Bangkok, Thailand</p>
+          <p class="entry-loc">Bangkok, Thailand</p>
           <ul class="bullet-list">
             <li>Developed enterprise-grade web applications for government agencies and private-sector clients using Angular and TypeScript, supporting a large number of concurrent users.</li>
             <li>Designed and built responsive, mobile-first pages with Tailwind CSS, combined with lazy loading to improve performance and load speed.</li>
@@ -355,141 +533,112 @@ html_content = f"""<!DOCTYPE html>
             <li>Collaborated with UX/UI designers and QA in an Agile/Scrum process, delivering work on time every sprint.</li>
           </ul>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 5. Education -->
-      <section class="section">
-        <h2 class="section-title">Education</h2>
-        <div class="exp-item">
-          <div class="exp-head">
-            <span class="exp-role">Bachelor of Engineering (B.Eng.) in Computer Engineering</span>
-            <span class="exp-period">2018 - 2023</span>
+    <!-- EDUCATION -->
+    <section class="main-section">
+      <h2 class="main-banner">Education</h2>
+      <div class="entry">
+        <div class="entry-badge badge-edu">MFU</div>
+        <div class="entry-body">
+          <h3 class="entry-title">Bachelor of Engineering (B.Eng.) in Computer Engineering</h3>
+          <div class="entry-meta">
+            <span class="entry-org">Mae Fah Luang University</span>
+            <span class="entry-date">2018 - 2023</span>
           </div>
-          <p class="exp-company">Mae Fah Luang University • Chiang Rai, Thailand</p>
+          <p class="entry-loc">Chiang Rai, Thailand</p>
           <ul class="bullet-list">
             <li>School of Information Technology — Computer Engineering Curriculum</li>
             <li>Core Foundations: Computer Architecture, Algorithms, Distributed Networks, Database Systems, OOP</li>
             <li>Senior Capstone: Applied Machine Learning and IoT Integrated Projects</li>
           </ul>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- 6. Key Projects -->
-      <section class="section" style="margin-bottom: 0;">
-        <h2 class="section-title">Key Projects</h2>
+    <!-- KEY PROJECTS -->
+    <section class="main-section">
+      <h2 class="main-banner">Key Projects</h2>
 
-        <div class="proj-item">
+      <div class="proj-entry">
+        <div class="entry-badge badge-proj">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        </div>
+        <div class="entry-body">
           <div class="proj-head">
             <span class="proj-name">FMS System</span>
-            <span class="proj-badge">Web App</span>
+            <span class="proj-tag">Web App</span>
+            <span class="proj-tech">Angular • TypeScript • REST API • SQL</span>
           </div>
-          <p class="proj-tech">Angular • TypeScript • REST API • SQL</p>
           <p class="proj-desc">Factory inventory management system encompassing procurement, sales workflows, and warehouse stock requisition.</p>
         </div>
+      </div>
 
-        <div class="proj-item">
+      <div class="proj-entry">
+        <div class="entry-badge badge-proj">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+        </div>
+        <div class="entry-body">
           <div class="proj-head">
             <span class="proj-name">Portfolio and CMS</span>
-            <span class="proj-badge">Full-stack</span>
+            <span class="proj-tag">Full-stack</span>
+            <span class="proj-tech">React • NestJS • MongoDB • Tailwind CSS</span>
           </div>
-          <p class="proj-tech">React • NestJS • MongoDB • Tailwind CSS</p>
           <p class="proj-desc">Personal portfolio with an administrative CMS dashboard for dynamic content and media asset management; deployed on Vercel and Railway.</p>
         </div>
+      </div>
 
-        <div class="proj-item">
+      <div class="proj-entry">
+        <div class="entry-badge badge-proj">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        </div>
+        <div class="entry-body">
           <div class="proj-head">
             <span class="proj-name">First Shop Online</span>
-            <span class="proj-badge">Web App</span>
+            <span class="proj-tag">Web App</span>
+            <span class="proj-tech">React • Node.js • Socket.IO • Tailwind CSS</span>
           </div>
-          <p class="proj-tech">React • Node.js • Socket.IO • Tailwind CSS</p>
           <p class="proj-desc">E-commerce storefront featuring real-time admin live chat powered by Socket.IO and end-to-end order delivery tracking.</p>
         </div>
+      </div>
 
-        <div class="proj-item">
+      <div class="proj-entry">
+        <div class="entry-badge badge-proj">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        </div>
+        <div class="entry-body">
           <div class="proj-head">
             <span class="proj-name">Trade System</span>
-            <span class="proj-badge">Web App</span>
+            <span class="proj-tag">Web App</span>
+            <span class="proj-tech">React • Chart.js • Trading API</span>
           </div>
-          <p class="proj-tech">React • Chart.js • Trading API</p>
           <p class="proj-desc">Stock trading dashboard featuring dynamic financial charts, portfolio analytics, and real-time market data streaming.</p>
         </div>
+      </div>
 
-        <div class="proj-item" style="margin-bottom: 0;">
+      <div class="proj-entry">
+        <div class="entry-badge badge-proj">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        </div>
+        <div class="entry-body">
           <div class="proj-head">
             <span class="proj-name">AutoTransSub</span>
-            <span class="proj-badge">AI Tool</span>
+            <span class="proj-tag">AI Tool</span>
+            <span class="proj-tech">Python • Whisper AI • FastAPI</span>
           </div>
-          <p class="proj-tech">Python • Whisper AI • FastAPI</p>
           <p class="proj-desc">Automated subtitle generation tool powered by local OpenAI Whisper AI models, ensuring fast and private offline speech transcription.</p>
         </div>
-      </section>
-    </div>
-
-    <!-- Right Column: Skills & Certifications -->
-    <div class="side-col">
-      <!-- 7. Technical Skills -->
-      <section class="section">
-        <h2 class="section-title">Technical Skills</h2>
-
-        <div class="skill-group">
-          <h3 class="skill-category">Front-End</h3>
-          <p class="skill-list">Angular, React, TypeScript, JavaScript (ES6+), HTML5, CSS3</p>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-category">UI &amp; Styling</h3>
-          <p class="skill-list">Tailwind CSS, Responsive Design, Mobile-First UI</p>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-category">Data &amp; APIs</h3>
-          <p class="skill-list">RESTful APIs Integration, State Management, Data Binding</p>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-category">Tools &amp; Workflow</h3>
-          <p class="skill-list">Git, GitHub, GitLab, Bitbucket, Postman, VS Code</p>
-        </div>
-
-        <div class="skill-group">
-          <h3 class="skill-category">Backend &amp; DB</h3>
-          <p class="skill-list">NestJS, Node.js, Express, MongoDB, SQL</p>
-        </div>
-      </section>
-
-      <!-- 8. Certifications -->
-      <section class="section">
-        <h2 class="section-title">Certifications</h2>
-
-        <div class="cert-item">
-          <p class="cert-title">ReactJS for Beginners: Modern Web Architecture</p>
-          <span class="cert-sub">Frontend Development</span>
-        </div>
-
-        <div class="cert-item">
-          <p class="cert-title">Basic to Intermediate AI: Practical AI Skills for Learning, Working and Earning</p>
-          <span class="cert-sub">AI Certification</span>
-        </div>
-
-        <div class="cert-item">
-          <p class="cert-title">Fundamental Principles of Artificial Intelligence</p>
-          <span class="cert-sub">AI Core Foundations</span>
-        </div>
-
-        <div class="cert-item">
-          <p class="cert-title">Data and Database Fundamentals for AI Systems</p>
-          <span class="cert-sub">Data &amp; Systems</span>
-        </div>
-      </section>
-    </div>
-  </div>
+      </div>
+    </section>
+  </main>
 </div>
 
 </body>
 </html>
 """
 
-# Save temporary HTML for rendering
+# Save HTML template for rendering
 temp_html = os.path.join(SCRIPT_DIR, "cv_template.html")
 with open(temp_html, "w", encoding="utf-8") as f:
     f.write(html_content)
@@ -500,11 +649,19 @@ chrome_path = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 if not os.path.exists(chrome_path):
     chrome_path = "chrome"
 
-# Render PDF
+# Render PDF (Strict 1-page A4)
 pdf_dest_1 = os.path.join(PUBLIC_DIR, "Nuttaphong_Samiphak_CV.pdf")
 pdf_dest_2 = os.path.join(PUBLIC_DIR, "Nuttaphong_Samipak_CV.pdf")
 
-cmd_pdf = [chrome_path, "--headless=new", f"--print-to-pdf={pdf_dest_1}", "--no-pdf-header-footer", temp_html]
+cmd_pdf = [
+    chrome_path,
+    "--headless=new",
+    "--disable-gpu",
+    "--virtual-time-budget=3000",
+    f"--print-to-pdf={pdf_dest_1}",
+    "--no-pdf-header-footer",
+    temp_html,
+]
 subprocess.run(cmd_pdf, check=True)
 print(f"[2/4] Generated PDF in public/: {pdf_dest_1} ({os.path.getsize(pdf_dest_1)} bytes)")
 
@@ -520,25 +677,20 @@ with open(pdf_dest_1, "rb") as f:
 pages = len(re.findall(rb'/Type\s*/Page[^s]', data))
 print(f"[3/4] Verified PDF Page Count: {pages} page(s)")
 
-# Screenshot for visual preview card
-shot_tmp = os.path.join(SCRIPT_DIR, "temp_shot.png")
-cmd_shot = [chrome_path, "--headless=new", f"--screenshot={shot_tmp}", "--window-size=1200,1700", temp_html]
+# High-DPI A4 Screenshot for visual preview card (exact 210mm x 297mm @ 96dpi = 794x1123, 2x scale = 1588x2246)
+card_dest = os.path.join(PUBLIC_DIR, "cv-preview.png")
+cmd_shot = [
+    chrome_path,
+    "--headless=new",
+    "--disable-gpu",
+    "--hide-scrollbars",
+    "--virtual-time-budget=3000",
+    "--force-device-scale-factor=2",
+    "--window-size=794,1123",
+    f"--screenshot={card_dest}",
+    temp_html,
+]
 subprocess.run(cmd_shot, check=True)
-
-im = Image.open(shot_tmp)
-bg = Image.new(im.mode, im.size, (255, 255, 255))
-diff = ImageChops.difference(im, bg)
-bbox = diff.getbbox()
-if bbox:
-    pad = 30
-    w, h = im.size
-    crop_box = (max(0, bbox[0] - pad), max(0, bbox[1] - pad), min(w, bbox[2] + pad), min(h, bbox[3] + pad))
-    cropped = im.crop(crop_box)
-    card_dest = os.path.join(PUBLIC_DIR, "cv-preview.png")
-    cropped.save(card_dest, "PNG", optimize=True)
-    print(f"[4/4] Updated public/cv-preview.png: size {cropped.size}")
-
-if os.path.exists(shot_tmp):
-    os.remove(shot_tmp)
+print(f"[4/4] Updated public/cv-preview.png ({os.path.getsize(card_dest)} bytes)")
 
 print("\n=== Generation Complete! Both PDF and preview image are updated in public/ ===")

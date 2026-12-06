@@ -54,7 +54,7 @@ export default function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="relative z-10 w-full max-w-5xl mx-auto px-6 py-12">
+    <section id="experience" className="relative z-10 w-full max-w-7xl mx-auto px-6 py-6">
       {/* Section Header */}
       <div className="text-left mb-10">
         <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
